@@ -11,7 +11,7 @@ import gal.uvigo.recyclerviewdemo.utils.toEmail
 //  Each person is represented by an instance of People class, which encloses the name,
 //  the image id, the image drawable and the email of that person
 
-class DataGenerator {
+object DataGenerator {
     /**
      * Generate dummy data people
      *
