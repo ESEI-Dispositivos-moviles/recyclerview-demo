@@ -8,6 +8,12 @@
     tools:context=".MainActivity">
 
     <!-- TODO 03: Layout definition. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/contacts_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="vertical"
+        android:animationCache="true" />
     <!-- TODO 04: Show vertical scrollbars -->
     <!-- TODO 05: Enable scrolling cache -->
     <!-- Scrolling cache is basically a drawing cache. In android, you can ask a View to store its
