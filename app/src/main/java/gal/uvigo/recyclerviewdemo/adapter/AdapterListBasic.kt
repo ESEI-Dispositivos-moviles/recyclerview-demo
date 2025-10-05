@@ -1,25 +1,11 @@
 package gal.uvigo.recyclerviewdemo.adapter
 
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.recyclerview.widget.RecyclerView
-import gal.uvigo.recyclerviewdemo.R
-import gal.uvigo.recyclerviewdemo.model.Person
-
 // TODO 10: The new Adapter class must be derived from RecyclerView.Adapter.
 // We will have to implement the onCreateViewHolder, onBindViewHolder, and getItemCount methods from the RecyclerView.Adapter class
 
-class AdapterListBasic(val people: List<Person>) : RecyclerView.Adapter<AdapterListBasic.ContactVH>() {
+class AdapterListBasic {
 
     // TODO 11: Constructor to initialize the data source
-    class ContactVH(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val image: ImageView = itemView.findViewById(R.id.image)
-        val fullName: TextView = itemView.findViewById(R.id.full_name)
-        val email: TextView = itemView.findViewById(R.id.email)
-    }
 
     // TODO 12: Need to define the item layout
 
@@ -42,24 +28,4 @@ class AdapterListBasic(val people: List<Person>) : RecyclerView.Adapter<AdapterL
 
     // TODO 18: We add the getItemCount method
     // It returns the number of items in the data collection
-
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): ContactVH {
-        val itemView = LayoutInflater.from(parent.context).inflate(R.layout.item_people_chat, parent, false)
-        return ContactVH(itemView)
-    }
-
-    override fun onBindViewHolder(holder: ContactVH, position: Int) {
-        val person = people[position]
-        holder.fullName.text = person.name
-        holder.email.text = person.email
-        holder.image.setImageResource(person.imageResId!!)
-    }
-
-    override fun getItemCount(): Int {
-        return people.size
-    }
-
 }
