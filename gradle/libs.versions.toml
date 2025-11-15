@@ -1,17 +1,17 @@
 [versions]
 agp = "8.13.1"
-kotlin = "1.9.22"
-coreKtx = "1.12.0"
+kotlin = "2.2.21"
+coreKtx = "1.17.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 appcompat = "1.7.1"
 material = "1.13.0"
-activity = "1.8.2"
+activity = "1.11.0"
 constraintlayout = "2.2.1"
-recyclerview = "1.3.2"
-glide = "4.16.0"
-ksp = "1.9.22-1.0.17"
+recyclerview = "1.4.0"
+glide = "5.0.5"
+ksp = "2.2.20-2.0.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -30,4 +30,3 @@ glide-ksp = { group = "com.github.bumptech.glide", name = "ksp", version.ref = "
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-

@@ -1,39 +1,32 @@
 package gal.uvigo.recyclerviewdemo.adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import gal.uvigo.recyclerviewdemo.R
+import gal.uvigo.recyclerviewdemo.databinding.ItemPeopleChatBinding
 import gal.uvigo.recyclerviewdemo.model.Person
 
 
 class AdapterListBasic :
     ListAdapter<Person, AdapterListBasic.ContactVH>(PersonDiff) {
 
-    class ContactVH(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val image: ImageView = itemView.findViewById(R.id.image)
-        val fullName: TextView = itemView.findViewById(R.id.full_name)
-        val email: TextView = itemView.findViewById(R.id.email)
-    }
+    class ContactVH(val binding: ItemPeopleChatBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): ContactVH {
-        val itemView = LayoutInflater.from(parent.context).inflate(R.layout.item_people_chat, parent, false)
-        return ContactVH(itemView)
+        val inflater = LayoutInflater.from(parent.context)
+        val binding = ItemPeopleChatBinding.inflate(inflater, parent, false)
+        return ContactVH(binding)
     }
 
     override fun onBindViewHolder(holder: ContactVH, position: Int) {
         val person = getItem(position)
-        holder.fullName.text = person.name
-        holder.email.text = person.email
-        holder.image.setImageResource(person.imageResId!!)
+        holder.binding.person = person
+        holder.binding.executePendingBindings()
     }
 
     companion object {
