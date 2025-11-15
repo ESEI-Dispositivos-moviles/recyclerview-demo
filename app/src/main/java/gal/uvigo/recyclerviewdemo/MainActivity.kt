@@ -10,10 +10,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import gal.uvigo.recyclerviewdemo.adapter.AdapterListBasic
 import gal.uvigo.recyclerviewdemo.data.DataGenerator
+import gal.uvigo.recyclerviewdemo.model.Person
 
 class MainActivity : AppCompatActivity() {
     private lateinit var contactsAdapter: AdapterListBasic
     private lateinit var contactsRecyclerView: RecyclerView
+    private val contacts = mutableListOf<Person>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,20 +33,24 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun initRecyclerView() {
-        val contacts = DataGenerator.getPeopleData(this).toMutableList()
+        contacts.clear()
+        contacts.addAll(DataGenerator.getPeopleData(this))
 
         contactsRecyclerView = findViewById(R.id.contacts_list)
 
         contactsRecyclerView.layoutManager = LinearLayoutManager(this)
-        contactsAdapter = AdapterListBasic(contacts)
+
+        contactsAdapter = AdapterListBasic()
         contactsRecyclerView.adapter = contactsAdapter
+        contactsAdapter.submitList(contacts.toList())
     }
 
     private fun initFab() {
         val fab = findViewById<FloatingActionButton>(R.id.add_contact_fab)
         fab.setOnClickListener {
             val newPerson = DataGenerator.getRandomPerson(this)
-            contactsAdapter.addPersonAtTop(newPerson)
+            contacts.add(0, newPerson)
+            contactsAdapter.submitList(contacts.toList())
             contactsRecyclerView.smoothScrollToPosition(0)
         }
     }
