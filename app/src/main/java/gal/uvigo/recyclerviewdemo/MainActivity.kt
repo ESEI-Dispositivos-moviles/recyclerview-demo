@@ -1,8 +1,11 @@
 package gal.uvigo.recyclerviewdemo
 
+import android.graphics.Canvas
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -52,6 +55,9 @@ class MainActivity : AppCompatActivity() {
         // TODO 3: In onMove simply return false because drag-and-drop reordering isn't supported in this list.
         // TODO 4: Call ItemTouchHelper(callback).attachToRecyclerView(contactsRecyclerView) so the swipe left gesture becomes active.
         val swipeCallback = object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+            private val deleteIcon = ContextCompat.getDrawable(this@MainActivity, R.drawable.ic_delete_white_24)
+            private val background = ColorDrawable(ContextCompat.getColor(this@MainActivity, R.color.dark_red))
+
             override fun onMove(
                 recyclerView: RecyclerView,
                 viewHolder: RecyclerView.ViewHolder,
@@ -79,6 +85,40 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     contactsAdapter.notifyItemChanged(position)
                 }
+            }
+
+            override fun onChildDraw(
+                c: Canvas,
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                dX: Float,
+                dY: Float,
+                actionState: Int,
+                isCurrentlyActive: Boolean
+            ) {
+                if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE && dX < 0) {
+                    val itemView = viewHolder.itemView
+                    background.setBounds(
+                        itemView.right + dX.toInt(),
+                        itemView.top,
+                        itemView.right,
+                        itemView.bottom
+                    )
+                    background.draw(c)
+
+                    deleteIcon?.let { icon ->
+                        val iconMargin = (itemView.height - icon.intrinsicHeight) / 2
+                        val iconTop = itemView.top + iconMargin
+                        val iconBottom = iconTop + icon.intrinsicHeight
+                        val iconRight = itemView.right - iconMargin
+                        val iconLeft = iconRight - icon.intrinsicWidth
+                        icon.setBounds(iconLeft, iconTop, iconRight, iconBottom)
+                        icon.draw(c)
+                    }
+                } else {
+                    background.setBounds(0, 0, 0, 0)
+                }
+                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
             }
         }
         ItemTouchHelper(swipeCallback).attachToRecyclerView(contactsRecyclerView)
