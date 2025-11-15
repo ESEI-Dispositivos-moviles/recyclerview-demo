@@ -7,7 +7,7 @@ import androidx.databinding.BindingAdapter
 @BindingAdapter("imageResource")
 fun ImageView.bindImageResource(@DrawableRes resId: Int?) {
     if (resId != null && resId != 0) {
-        setImageResource(resId)
+        displayImageRound(resId)
     } else {
         setImageDrawable(null)
     }
