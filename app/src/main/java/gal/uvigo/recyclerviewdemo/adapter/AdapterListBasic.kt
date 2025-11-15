@@ -12,7 +12,8 @@ import gal.uvigo.recyclerviewdemo.model.Person
 // TODO 10: The new Adapter class must be derived from RecyclerView.Adapter.
 // We will have to implement the onCreateViewHolder, onBindViewHolder, and getItemCount methods from the RecyclerView.Adapter class
 
-class AdapterListBasic(val people: List<Person>) : RecyclerView.Adapter<AdapterListBasic.ContactVH>() {
+class AdapterListBasic(private val people: MutableList<Person>) :
+    RecyclerView.Adapter<AdapterListBasic.ContactVH>() {
 
     // TODO 11: Constructor to initialize the data source
     class ContactVH(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -58,8 +59,11 @@ class AdapterListBasic(val people: List<Person>) : RecyclerView.Adapter<AdapterL
         holder.image.setImageResource(person.imageResId!!)
     }
 
-    override fun getItemCount(): Int {
-        return people.size
+    override fun getItemCount(): Int = people.size
+
+    fun addPersonAtTop(person: Person) {
+        people.add(0, person)
+        notifyItemInserted(0)
     }
 
 }

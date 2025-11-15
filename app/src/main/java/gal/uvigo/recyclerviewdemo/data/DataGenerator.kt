@@ -4,6 +4,7 @@ import android.content.Context
 import gal.uvigo.recyclerviewdemo.R
 import gal.uvigo.recyclerviewdemo.model.Person
 import gal.uvigo.recyclerviewdemo.utils.toEmail
+import kotlin.random.Random
 
 // TODO 01. We are using the DataGenerator as data source.
 //  It supplies RecyclerView with item content.
@@ -33,5 +34,17 @@ object DataGenerator {
         imageArray.recycle()
         items.shuffle()
         return items
+    }
+
+    fun getRandomPerson(ctx: Context): Person {
+        val resources = ctx.resources
+        val imageArray = resources.obtainTypedArray(R.array.people_images)
+        val nameArray = resources.getStringArray(R.array.people_names)
+        require(imageArray.length() > 0) { "People arrays must not be empty" }
+        val index = Random.nextInt(imageArray.length())
+        val name = nameArray[index]
+        val imageResId = imageArray.getResourceId(index, -1)
+        imageArray.recycle()
+        return Person(name, name.toEmail(), imageResId)
     }
 }
