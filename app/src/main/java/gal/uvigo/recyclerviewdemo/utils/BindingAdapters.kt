@@ -1,14 +1,11 @@
 package gal.uvigo.recyclerviewdemo.utils
 
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.databinding.BindingAdapter
 
 @BindingAdapter("imageResource")
-fun ImageView.bindImageResource(@DrawableRes resId: Int?) {
-    if (resId != null && resId != 0) {
-        displayImageRound(resId)
-    } else {
-        setImageDrawable(null)
-    }
+fun bindRoundImage(imageView: ImageView, @DrawableRes resId: Int) {
+    imageView.displayImageRound(resId)
 }
