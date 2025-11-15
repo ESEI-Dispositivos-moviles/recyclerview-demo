@@ -12,6 +12,11 @@ import gal.uvigo.recyclerviewdemo.adapter.AdapterListBasic
 import gal.uvigo.recyclerviewdemo.data.DataGenerator
 import gal.uvigo.recyclerviewdemo.model.Person
 
+// TODO 1. In its own file (ListItem.kt) introduce a sealed hierarchy so the adapter can distinguish
+//  between headers and person rows
+
+// TODO 2. Create a item_people_header.xml file to define the header layout that will be inflated
+//  for the alphabetic section labels.
 class MainActivity : AppCompatActivity() {
     private lateinit var contactsAdapter: AdapterListBasic
     private lateinit var contactsRecyclerView: RecyclerView
@@ -31,6 +36,11 @@ class MainActivity : AppCompatActivity() {
         initRecyclerView()
         initFab()
     }
+
+    // TODO 3. We define a buildListltem function that builds a list of Listltem objects
+    // that contains both regular person rows and header rows (alphabetic section labels)
+
+    // It will be used as the list to be passed to the adapter instead of contact.toList()
 
     private fun initRecyclerView() {
         contacts.clear()
