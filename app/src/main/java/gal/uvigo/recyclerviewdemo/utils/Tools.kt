@@ -13,6 +13,7 @@ fun String.toEmail(): String {
     return this.replace(" ".toRegex(), ".").lowercase(Locale.getDefault()) + "@mail.com"
 }
 
+// TODO 1. Create an ImageView extension that we can reuse from a binding adapter to render circular avatars.
 fun ImageView.displayImageRound(@DrawableRes drawable: Int) {
     try {
         Glide.with(context).asBitmap().load(drawable).centerCrop()
