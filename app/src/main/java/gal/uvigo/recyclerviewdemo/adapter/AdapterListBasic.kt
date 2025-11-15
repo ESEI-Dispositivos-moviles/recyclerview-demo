@@ -12,7 +12,8 @@ import gal.uvigo.recyclerviewdemo.model.Person
 // TODO 1. Change the base class to ListAdapter<Person, AdapterListBasic.ContactVH>(PersonDiff)
 //  Remove the `people` constructor parameter.
 
-class AdapterListBasic(val people: List<Person>) : RecyclerView.Adapter<AdapterListBasic.ContactVH>() {
+class AdapterListBasic(private val people: MutableList<Person>) :
+    RecyclerView.Adapter<AdapterListBasic.ContactVH>() {
 
     class ContactVH(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val image: ImageView = itemView.findViewById(R.id.image)
@@ -38,9 +39,11 @@ class AdapterListBasic(val people: List<Person>) : RecyclerView.Adapter<AdapterL
 
     // TODO 3. Remove this override.
     //  ListAdapter manages item count automatically.
-    override fun getItemCount(): Int {
-        return people.size
-    }
+    override fun getItemCount(): Int = people.size
+
+    fun addPersonAtTop(person: Person) {
+        people.add(0, person)
+        notifyItemInserted(0)
 
     // TODO 5. Call adapter.submitList(newList) wherever we want to trigget a list update
     // Delete any methods that manually update `people` and call `notifyDataSetChanged()`.
