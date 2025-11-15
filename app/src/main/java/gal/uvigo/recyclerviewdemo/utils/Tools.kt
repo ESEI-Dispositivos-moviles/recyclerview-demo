@@ -13,6 +13,9 @@ fun String.toEmail(): String {
     return this.replace(" ".toRegex(), ".").lowercase(Locale.getDefault()) + "@mail.com"
 }
 
+// TODO 01. We already have defined an extension that draws an imageView as a round-shaped image
+// TODO 2. Create a binding adapter attribute to display images with round shape. We define binding adapters in a separate file
+
 fun ImageView.displayImageRound(@DrawableRes drawable: Int) {
     try {
         Glide.with(context).asBitmap().load(drawable).centerCrop()
