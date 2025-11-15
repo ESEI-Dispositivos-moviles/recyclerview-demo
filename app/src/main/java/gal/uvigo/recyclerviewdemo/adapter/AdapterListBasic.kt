@@ -10,7 +10,7 @@ import gal.uvigo.recyclerviewdemo.R
 import gal.uvigo.recyclerviewdemo.model.Person
 
 // TODO 1. Change the base class to ListAdapter<Person, AdapterListBasic.ContactVH>(PersonDiff)
-//  Remove the `people` constructor parameter.
+//  Remove the people constructor parameter.
 
 class AdapterListBasic(private val people: MutableList<Person>) :
     RecyclerView.Adapter<AdapterListBasic.ContactVH>() {
@@ -41,15 +41,15 @@ class AdapterListBasic(private val people: MutableList<Person>) :
     //  ListAdapter manages item count automatically.
     override fun getItemCount(): Int = people.size
 
+
+    // TODO 5. Call adapter.submitList(newList) wherever we want to trigger a list update
+    // Delete any methods that manually update `people` and call `notifyDataSetChanged()`.
     fun addPersonAtTop(person: Person) {
         people.add(0, person)
         notifyItemInserted(0)
-
-    // TODO 5. Call adapter.submitList(newList) wherever we want to trigget a list update
-    // Delete any methods that manually update `people` and call `notifyDataSetChanged()`.
+    }
 
     companion object {
         // TODO 4. Define a DiffUtil.ItemCallback<Person> implementation.
     }
-
 }
