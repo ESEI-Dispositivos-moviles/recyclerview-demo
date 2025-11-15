@@ -13,7 +13,6 @@ import gal.uvigo.recyclerviewdemo.model.ListItem
 class AdapterListBasic :
     ListAdapter<ListItem, RecyclerView.ViewHolder>(ItemDiff) {
 
-    // TODO 4: Define dedicated ViewHolder implementations for header and person view types.
     class PersonVH(val binding: ItemPeopleChatBinding) : RecyclerView.ViewHolder(binding.root)
     class HeaderVH(val binding: ItemPeopleHeaderBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -22,7 +21,6 @@ class AdapterListBasic :
         viewType: Int
     ): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
-        // TODO 5: Inflate either the header or person layout depending on the requested view type.
         return when (viewType) {
             TYPE_HEADER -> {
                 val binding = ItemPeopleHeaderBinding.inflate(inflater, parent, false)
@@ -36,7 +34,6 @@ class AdapterListBasic :
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        // TODO 6: Bind header data or person data based on the actual holder instance.
         when (holder) {
             is HeaderVH -> {
                 val header = getItem(position) as ListItem.Header
@@ -52,7 +49,6 @@ class AdapterListBasic :
     }
 
     override fun getItemViewType(position: Int): Int {
-        // TODO 7: Return a  type id so ListAdapter knows which layout to reuse.
         return when (getItem(position)) {
             is ListItem.Header -> TYPE_HEADER
             is ListItem.PersonRow -> TYPE_PERSON
@@ -63,7 +59,6 @@ class AdapterListBasic :
         private const val TYPE_HEADER = 0
         private const val TYPE_PERSON = 1
 
-        // TODO 8: Provide a DiffUtil callback that compares headers and person rows appropriately.
         private val ItemDiff = object : DiffUtil.ItemCallback<ListItem>() {
             override fun areItemsTheSame(oldItem: ListItem, newItem: ListItem): Boolean {
                 return when {

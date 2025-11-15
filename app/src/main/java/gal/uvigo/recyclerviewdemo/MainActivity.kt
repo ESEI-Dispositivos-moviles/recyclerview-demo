@@ -57,8 +57,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // TODO 3. We define a buildListItem function that builds a list of ListItem objects.
-    // It groups people alphabetically and emit headers + rows so the adapter can render both.
     private fun buildListItems(): List<ListItem> {
         if (contacts.isEmpty()) {
             return emptyList()
