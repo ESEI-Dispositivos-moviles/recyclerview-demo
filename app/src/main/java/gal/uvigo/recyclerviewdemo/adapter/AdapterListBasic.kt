@@ -32,6 +32,9 @@ class AdapterListBasic :
         holder.binding.executePendingBindings()
     }
 
+    // TODO 7: Override getItemViewType to return the appropriate view type for each item so
+    //  ListAdapter knows which layout to reuse
+
     companion object {
         // TODO 8: Provide a DiffUtil callback that compares headers and person rows appropriately.
         private val PersonDiff = object : DiffUtil.ItemCallback<Person>() {
