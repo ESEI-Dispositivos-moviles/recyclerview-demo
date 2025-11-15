@@ -11,8 +11,6 @@ import androidx.recyclerview.widget.RecyclerView
 import gal.uvigo.recyclerviewdemo.R
 import gal.uvigo.recyclerviewdemo.model.Person
 
-// TODO 1. Change the base class to ListAdapter<Person, AdapterListBasic.ContactVH>(PersonDiff)
-//  Remove the people constructor parameter.
 
 class AdapterListBasic :
     ListAdapter<Person, AdapterListBasic.ContactVH>(PersonDiff) {
@@ -32,22 +30,13 @@ class AdapterListBasic :
     }
 
     override fun onBindViewHolder(holder: ContactVH, position: Int) {
-        // TODO 2. Replace direct list access with getItem(position)
         val person = getItem(position)
         holder.fullName.text = person.name
         holder.email.text = person.email
         holder.image.setImageResource(person.imageResId!!)
     }
 
-    // TODO 3. Remove this override.
-    //  ListAdapter manages item count automatically.
-
-
-    // TODO 5. Call adapter.submitList(newList) wherever we want to trigger a list update
-    // Delete any methods that manually update `people` and call `notifyDataSetChanged()`.
-
     companion object {
-        // TODO 4. Define a DiffUtil.ItemCallback<Person> implementation.
         private val PersonDiff = object : DiffUtil.ItemCallback<Person>() {
             override fun areItemsTheSame(oldItem: Person, newItem: Person): Boolean {
                 return oldItem.email == newItem.email
