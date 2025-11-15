@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.ItemTouchHelper
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import gal.uvigo.recyclerviewdemo.adapter.AdapterListBasic
 import gal.uvigo.recyclerviewdemo.data.DataGenerator
@@ -50,6 +51,37 @@ class MainActivity : AppCompatActivity() {
         // TODO 2: In onSwiped, map the adapter position back to a ListItem.PersonRow, remove that Person from contacts, and resubmit buildListItems().
         // TODO 3: In onMove simply return false because drag-and-drop reordering isn't supported in this list.
         // TODO 4: Call ItemTouchHelper(callback).attachToRecyclerView(contactsRecyclerView) so the swipe left gesture becomes active.
+        val swipeCallback = object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean {
+                return false
+            }
+
+            override fun getSwipeDirs(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder): Int {
+                val position = viewHolder.bindingAdapterPosition
+                val item = contactsAdapter.currentList.getOrNull(position)
+                return if (item is ListItem.PersonRow) {
+                    super.getSwipeDirs(recyclerView, viewHolder)
+                } else {
+                    0
+                }
+            }
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+                val position = viewHolder.bindingAdapterPosition
+                val item = contactsAdapter.currentList.getOrNull(position)
+                if (item is ListItem.PersonRow) {
+                    contacts.remove(item.person)
+                    contactsAdapter.submitList(buildListItems())
+                } else {
+                    contactsAdapter.notifyItemChanged(position)
+                }
+            }
+        }
+        ItemTouchHelper(swipeCallback).attachToRecyclerView(contactsRecyclerView)
     }
 
     private fun initFab() {
