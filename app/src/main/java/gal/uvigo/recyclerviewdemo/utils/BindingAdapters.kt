@@ -5,6 +5,10 @@ import androidx.annotation.DrawableRes
 import androidx.databinding.BindingAdapter
 
 @BindingAdapter("imageResource")
-fun bindRoundImage(imageView: ImageView, @DrawableRes resId: Int) {
-    imageView.displayImageRound(resId)
+fun bindRoundImage(imageView: ImageView, @DrawableRes resId: Int?) {
+    if (resId != null) {
+        imageView.displayImageRound(resId)
+    } else {
+        imageView.setImageDrawable(null)
+    }
 }
