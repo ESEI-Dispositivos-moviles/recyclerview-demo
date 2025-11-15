@@ -45,6 +45,11 @@ class MainActivity : AppCompatActivity() {
         contactsAdapter = AdapterListBasic()
         contactsRecyclerView.adapter = contactsAdapter
         contactsAdapter.submitList(buildListItems())
+
+        // TODO 1: Instantiate an ItemTouchHelper.SimpleCallback with dragDirs = 0 and swipeDirs = ItemTouchHelper.LEFT.
+        // TODO 2: In onSwiped, map the adapter position back to a ListItem.PersonRow, remove that Person from contacts, and resubmit buildListItems().
+        // TODO 3: In onMove simply return false because drag-and-drop reordering isn't supported in this list.
+        // TODO 4: Call ItemTouchHelper(callback).attachToRecyclerView(contactsRecyclerView) so the swipe left gesture becomes active.
     }
 
     private fun initFab() {
