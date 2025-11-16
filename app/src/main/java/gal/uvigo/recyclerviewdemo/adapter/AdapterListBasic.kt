@@ -26,6 +26,7 @@ class AdapterListBasic :
     override fun onBindViewHolder(holder: ContactVH, position: Int) {
         val person = getItem(position)
         holder.binding.person = person
+        holder.binding.image.setImageResource(person.imageResId!!)
         holder.binding.executePendingBindings()
     }
 
